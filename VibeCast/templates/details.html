@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VibeCast | Your Weather Report</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+
+<body class="results-page">
+
+    <main class="results-container">
+
+        <header class="results-header">
+
+            <div class="brand">
+                <span class="brand-icon">VC</span>
+                <h1>VibeCast</h1>
+            </div>
+
+            <h2>Hello, {{ name }}!</h2>
+
+            <p>
+                Here is your personalized weather
+                and outfit recommendation.
+            </p>
+
+        </header>
+
+        <section class="weather-card">
+
+            <div class="weather-heading">
+
+                <div>
+
+                    <h2>
+                        {{ weather.city }},
+                        {{ weather.country }}
+                    </h2>
+
+                    <div class="temperature">
+                        {{ weather.temperature | round(1) }}°C
+                    </div>
+
+                    <p class="weather-description">
+                        {{ weather.description | title }}
+                    </p>
+
+                </div>
+
+                <img class="weather-icon" src="https://openweathermap.org/img/wn/{{ weather.icon }}@4x.png"
+                    alt="{{ weather.description }}">
+
+            </div>
+
+            <div class="weather-grid">
+
+                <div class="weather-item">
+                    <span>Feels Like</span>
+                    <strong>
+                        {{ weather.feels_like | round(1) }}°C
+                    </strong>
+                </div>
+
+                <div class="weather-item">
+                    <span>Humidity</span>
+                    <strong>{{ weather.humidity }}%</strong>
+                </div>
+
+                <div class="weather-item">
+                    <span>Pressure</span>
+                    <strong>{{ weather.pressure }} hPa</strong>
+                </div>
+
+                <div class="weather-item">
+                    <span>Wind Speed</span>
+                    <strong>{{ weather.wind_speed }} m/s</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="content-card">
+
+            <h2>Outfit Recommendation</h2>
+
+            <p>{{ outfit }}</p>
+
+        </section>
+
+        <section class="content-card">
+
+            <h2>WhatsApp Notification</h2>
+
+            <p>Recipient: {{ number }}</p>
+
+            {% if whatsapp_success %}
+
+            <div class="status-success">
+
+                <strong>Message Submitted Successfully</strong>
+
+                <p>{{ whatsapp_status }}</p>
+
+            </div>
+
+            {% else %}
+
+            <div class="status-error">
+
+                <strong>Message Not Sent</strong>
+
+                <p>{{ whatsapp_status }}</p>
+
+            </div>
+
+            {% endif %}
+
+            <small class="field-note">
+                Powered by 360dialog WhatsApp API
+            </small>
+
+        </section>
+
+        <section class="content-card">
+
+            <h2>Weather Safety Tips</h2>
+
+            <ul class="safety-list">
+
+                {% for tip in safety_tips %}
+
+                <li>{{ tip }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </section>
+
+        <section class="content-card">
+
+            <h2>Explore Your Style</h2>
+
+            <p>
+                Discover clothing that matches
+                your weather conditions.
+            </p>
+
+            <div class="shopping-grid">
+
+                <a href="https://www.zara.com/in/" target="_blank" rel="noopener noreferrer" class="shop-card">
+
+                    <strong>ZARA</strong>
+                    <span>Explore Fashion</span>
+
+                </a>
+
+                <a href="https://www.myntra.com/" target="_blank" rel="noopener noreferrer" class="shop-card">
+
+                    <strong>MYNTRA</strong>
+                    <span>Discover Styles</span>
+
+                </a>
+
+                <a href="https://www.amazon.in/" target="_blank" rel="noopener noreferrer" class="shop-card">
+
+                    <strong>AMAZON</strong>
+                    <span>Shop Clothing</span>
+
+                </a>
+
+                <a href="https://www2.hm.com/en_in/" target="_blank" rel="noopener noreferrer" class="shop-card">
+
+                    <strong>H&amp;M</strong>
+                    <span>Explore Outfits</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <a href="{{ url_for('index') }}" class="primary-button back-button">
+
+            Check Another City
+
+        </a>
+
+        <footer>
+            VibeCast — Your Weather. Your Style.
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

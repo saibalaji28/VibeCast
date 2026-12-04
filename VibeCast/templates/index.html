@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VibeCast | Your Weather. Your Style.</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body class="home-page">
+
+    <div class="background-decoration"></div>
+
+    <main class="home-container">
+
+        <div class="brand">
+            <span class="brand-icon">VC</span>
+            <h1>VibeCast</h1>
+        </div>
+
+        <p class="tagline">
+            Your Weather. Your Style.
+        </p>
+
+        <div class="form-card">
+
+            <h2>Discover Your Perfect Outfit</h2>
+
+            <p class="subtitle">
+                Get real-time weather updates and personalized
+                outfit recommendations directly on WhatsApp.
+            </p>
+
+            {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form action="{{ url_for('submit') }}" method="POST" id="weatherForm">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+
+                    <input type="text" id="name" name="name" placeholder="Enter your name" maxlength="80" required>
+                </div>
+
+                <div class="form-group">
+
+                    <label for="number">
+                        WhatsApp Number
+                    </label>
+
+                    <div class="phone-group">
+
+                        <select name="country_code" id="country_code" required>
+
+                            <option value="+91">
+                                India (+91)
+                            </option>
+
+                            <option value="+1">
+                                USA / Canada (+1)
+                            </option>
+
+                            <option value="+44">
+                                UK (+44)
+                            </option>
+
+                            <option value="+971">
+                                UAE (+971)
+                            </option>
+
+                            <option value="+61">
+                                Australia (+61)
+                            </option>
+
+                            <option value="+49">
+                                Germany (+49)
+                            </option>
+
+                            <option value="+33">
+                                France (+33)
+                            </option>
+
+                            <option value="+65">
+                                Singapore (+65)
+                            </option>
+
+                            <option value="+81">
+                                Japan (+81)
+                            </option>
+
+                            <option value="+966">
+                                Saudi Arabia (+966)
+                            </option>
+
+                            <option value="+977">
+                                Nepal (+977)
+                            </option>
+
+                            <option value="+880">
+                                Bangladesh (+880)
+                            </option>
+
+                            <option value="+94">
+                                Sri Lanka (+94)
+                            </option>
+
+                            <option value="+60">
+                                Malaysia (+60)
+                            </option>
+
+                            <option value="+64">
+                                New Zealand (+64)
+                            </option>
+
+                        </select>
+
+                        <input type="tel" id="number" name="number" placeholder="Mobile number" inputmode="numeric"
+                            pattern="[0-9]{4,14}" maxlength="14" required>
+
+                    </div>
+
+                    <small class="field-note">
+                        Enter your number without the country code.
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="city">Your City</label>
+
+                    <input type="text" id="city" name="city" placeholder="e.g. Vadodara" maxlength="100" required>
+
+                </div>
+
+                <label class="consent-label">
+
+                    <input type="checkbox" name="consent" value="yes" required>
+
+                    <span>
+                        I agree to receive my requested weather
+                        report and outfit recommendation on WhatsApp.
+                    </span>
+
+                </label>
+
+                <button type="submit" id="submitButton" class="primary-button">
+
+                    Get Recommendation
+
+                </button>
+
+                <p class="automatic-note">
+                    Your report will be sent automatically
+                    to your WhatsApp number.
+                </p>
+
+            </form>
+
+        </div>
+
+        <footer>
+            Powered by OpenWeatherMap &amp; 360dialog
+        </footer>
+
+    </main>
+
+    <script>
+
+        document.getElementById("weatherForm")
+            .addEventListener("submit", function () {
+
+                const button =
+                    document.getElementById("submitButton");
+
+                button.disabled = true;
+
+                button.textContent =
+                    "Fetching Weather & Sending Report...";
+
+            });
+
+    </script>
+
+</body>
+
+</html>
